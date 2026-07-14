@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EchoMind — Admin & Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <!-- Chart.js for data visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Admin Topbar -->
+    <header class="admin-topbar">
+      <div class="brand">
+        <span class="brand-mark">
+          <span class="ring r1"></span>
+          <span class="ring r2"></span>
+          <span class="core"></span>
+        </span>
+        <div class="brand-text">
+          <h2>EchoMind Console</h2>
+          <p>Control center & analytics telemetry</p>
+        </div>
+      </div>
+      <a href="/" class="btn btn-secondary back-to-chat">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Back to Chat
+      </a>
+    </header>
+
+    <!-- Main Workspace container -->
+    <div class="admin-container">
+      <!-- Tab Controls -->
+      <nav class="admin-tabs">
+        <button class="tab-btn active" data-tab="tabAnalytics">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          System Analytics
+        </button>
+        <button class="tab-btn" data-tab="tabIntents">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+          </svg>
+          Intent Manager
+        </button>
+        <button class="tab-btn" data-tab="tabLogs">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          Fallback Queries
+        </button>
+      </nav>
+
+      <!-- Tab Contents -->
+      <main class="admin-content">
+        <!-- 1. Analytics Tab -->
+        <section class="tab-panel active" id="tabAnalytics">
+          <!-- Telemetry Grid -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-val" id="metricTotalMsg">-</div>
+              <div class="metric-label">Total Messages</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="metricAvgConf">-</div>
+              <div class="metric-label">Avg Confidence</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="metricAvgLat">-</div>
+              <div class="metric-label">Avg Latency (s)</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="metricFallbackRate">-</div>
+              <div class="metric-label">Fallback Rate</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="metricFeedbackRatio">-</div>
+              <div class="metric-label">Thumbs Up/Down</div>
+            </div>
+          </div>
+
+          <!-- Charts Section -->
+          <div class="charts-row">
+            <div class="chart-container card">
+              <h3>Intent Frequencies</h3>
+              <div class="chart-wrapper">
+                <canvas id="chartIntents"></canvas>
+              </div>
+            </div>
+            <div class="chart-container card">
+              <h3>Message Load (Last 7 Days)</h3>
+              <div class="chart-wrapper">
+                <canvas id="chartVolume"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Intent Manager Tab -->
+        <section class="tab-panel" id="tabIntents">
+          <div class="manager-header">
+            <div class="search-box">
+              <input type="text" id="searchIntents" placeholder="Search intents by tag or patterns..." class="form-input" />
+            </div>
+            <button class="btn btn-primary" id="btnCreateIntent">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Add New Intent
+            </button>
+          </div>
+
+          <div class="intents-table-container card">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Tag / Category</th>
+                  <th>Patterns (User Sayings)</th>
+                  <th>Responses (Bot Replies)</th>
+                  <th class="actions-cell">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="intentsList">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. Logs/Fallback Tab -->
+        <section class="tab-panel" id="tabLogs">
+          <div class="fallback-header">
+            <h3>Recent Unresolved Fallback Messages</h3>
+            <p>Review inputs that the matching engine couldn't link to a predefined intent with high confidence. Use these inputs to retrain your bot.</p>
+          </div>
+          <div class="logs-container card">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>User Query Input</th>
+                  <th>Handled By</th>
+                  <th>Timestamp</th>
+                  <th class="actions-cell">Action</th>
+                </tr>
+              </thead>
+              <tbody id="fallbackLogsList">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create/Edit Intent Modal -->
+  <div class="modal-overlay" id="intentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="intentModalTitle">Add Predefined Intent</h3>
+        <button class="modal-close" id="btnCloseIntentModal">&times;</button>
+      </div>
+      <form id="intentForm">
+        <input type="hidden" id="intentIdField" />
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="intentTagField">Intent Tag (Unique identifier):</label>
+            <input type="text" id="intentTagField" required placeholder="e.g. joke, bot_creator, checkout" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label for="intentPatternsField">Patterns (What users type - one per line):</label>
+            <textarea id="intentPatternsField" required rows="5" placeholder="hi&#10;hello there&#10;yo" class="form-input"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="intentResponsesField">Responses (What bot replies - one per line):</label>
+            <textarea id="intentResponsesField" required rows="5" placeholder="Hi! How can I help?&#10;Hey! What's up?" class="form-input"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btnCancelIntentModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Intent</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

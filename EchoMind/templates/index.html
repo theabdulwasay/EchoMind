@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EchoMind — Conversational Assistant Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar: Sessions List & Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-mark">
+            <span class="ring r1"></span>
+            <span class="ring r2"></span>
+            <span class="core"></span>
+          </span>
+          <div class="brand-text">
+            <h2>EchoMind</h2>
+            <p>Hybrid NLP Assistant</p>
+          </div>
+        </div>
+      </div>
+      
+      <button class="btn btn-new-chat" id="btnNewChat">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        New Chat
+      </button>
+
+      <div class="session-list-container">
+        <h3>Conversations</h3>
+        <ul class="session-list" id="sessionList">
+          <!-- Dynamically populated -->
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="/admin" class="nav-item">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+            <line x1="9" y1="9" x2="21" y2="9"></line>
+            <line x1="9" y1="15" x2="21" y2="15"></line>
+          </svg>
+          Admin Dashboard
+        </a>
+        <button class="nav-item" id="btnSettings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          Settings
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Workspace -->
+    <main class="chat-workspace">
+      <header class="topbar">
+        <div class="current-chat-info">
+          <button class="btn-sidebar-toggle" id="btnSidebarToggle" aria-label="Toggle sidebar">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="chat-title-group">
+            <h1 id="activeChatTitle">Welcome to EchoMind</h1>
+            <p id="activeChatSub">Start a new conversation thread or select one from the sidebar.</p>
+          </div>
+        </div>
+        <div class="status">
+          <span class="dot"></span>
+          <span>Engine Online</span>
+        </div>
+      </header>
+
+      <section class="chat-shell">
+        <div class="chat-log" id="chatLog">
+          <!-- Initial welcome card when no messages -->
+          <div class="welcome-card" id="welcomeCard">
+            <div class="card-icon">🧠</div>
+            <h2>Get Started with EchoMind</h2>
+            <p>A dual-tier hybrid conversational chatbot. We prioritize local TF-IDF intent matching for fast responses, falling back to Google Gemini for smart dialogues when uncertainty arises.</p>
+            <div class="suggested-queries">
+              <button class="suggested-btn">Hi, who are you?</button>
+              <button class="suggested-btn">Tell me a programmer joke</button>
+              <button class="suggested-btn">What are your capabilities?</button>
+            </div>
+          </div>
+        </div>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <input
+            type="text"
+            id="userInput"
+            placeholder="Type a message to chat..."
+            maxlength="400"
+          />
+          <button type="submit" id="sendBtn" aria-label="Send message">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
+            </svg>
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>System Settings</h3>
+        <button class="modal-close" id="btnCloseSettings">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="inputConfidence">TF-IDF Confidence Threshold: <span id="confValue">0.35</span></label>
+          <input type="range" id="inputConfidence" min="0.1" max="0.9" step="0.05" value="0.35" class="slider" />
+          <small class="form-text">Matching scores below this threshold trigger the LLM/Local Fallback response.</small>
+        </div>
+        <div class="form-group">
+          <label for="inputApiKey">Google Gemini API Key:</label>
+          <input type="password" id="inputApiKey" placeholder="AIzaSy..." class="form-input" />
+          <small class="form-text">Optional. Enables smart AI responses. Stored securely in your browser's LocalStorage.</small>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btnResetSettings">Reset to Defaults</button>
+        <button class="btn btn-primary" id="btnSaveSettings">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message Feedback Modal -->
+  <div class="modal-overlay" id="feedbackModal">
+    <div class="modal modal-small">
+      <div class="modal-header">
+        <h3>Provide Response Feedback</h3>
+        <button class="modal-close" id="btnCloseFeedback">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Help us improve EchoMind! Tell us why this response was poor or mismatched.</p>
+        <div class="form-group">
+          <textarea id="feedbackText" placeholder="Expected intent: greeting. Actual: joke. Or write additional thoughts..." rows="4" class="form-input"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btnCancelFeedback">Cancel</button>
+        <button class="btn btn-primary" id="btnSubmitFeedback">Submit Feedback</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey", "good morning", "good evening", "what's up", "yo", "hiya", "greetings"],
+      "responses": [
+        "Hey there! How can I help you today?",
+        "Hello! What can I do for you?",
+        "Hi! I'm EchoMind. Ask me anything."
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "goodbye", "see you later", "catch you later", "i'm leaving", "talk to you later", "gtg"],
+      "responses": [
+        "Goodbye! Come back anytime.",
+        "See you soon!",
+        "Take care! Feel free to chat again later."
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["thanks", "thank you", "thanks a lot", "appreciate it", "thank you so much", "thx"],
+      "responses": [
+        "You're very welcome!",
+        "Anytime! Happy to help.",
+        "Glad I could help!"
+      ]
+    },
+    {
+      "tag": "bot_identity",
+      "patterns": ["who are you", "what are you", "are you a robot", "are you human", "what is your name", "tell me about yourself"],
+      "responses": [
+        "I'm EchoMind, a rule-based conversational assistant built with Python and a bit of NLP magic.",
+        "I'm a chatbot called EchoMind — I use text similarity matching to understand what you're asking.",
+        "I'm an AI-powered chat assistant, built as a portfolio project to demonstrate NLP-driven conversation."
+      ]
+    },
+    {
+      "tag": "capabilities",
+      "patterns": ["what can you do", "help me", "what do you know", "how can you help", "your features", "what is this"],
+      "responses": [
+        "I can chat with you, answer common questions, tell jokes, and demonstrate how intent-matching chatbots work under the hood.",
+        "I understand natural language patterns and match them to the closest known intent using TF-IDF and cosine similarity. Try asking me for a joke!"
+      ]
+    },
+    {
+      "tag": "joke",
+      "patterns": ["tell me a joke", "make me laugh", "say something funny", "know any jokes", "joke please"],
+      "responses": [
+        "Why do programmers prefer dark mode? Because light attracts bugs.",
+        "I told my computer I needed a break, and it said 'no problem, I'll go to sleep.'",
+        "Why did the developer go broke? Because they used up all their cache.",
+        "There are only 10 types of people in the world: those who understand binary and those who don't."
+      ]
+    },
+    {
+      "tag": "how_are_you",
+      "patterns": ["how are you", "how's it going", "how are you doing", "you good", "how do you feel"],
+      "responses": [
+        "I'm running smoothly, thanks for asking! How about you?",
+        "All systems operational! How are you doing today?"
+      ]
+    },
+    {
+      "tag": "age",
+      "patterns": ["how old are you", "when were you created", "what is your age"],
+      "responses": [
+        "I don't have an age in the human sense — I was built recently as a portfolio project!",
+        "I'm as old as the last time this project was deployed."
+      ]
+    },
+    {
+      "tag": "creator",
+      "patterns": ["who made you", "who created you", "who built you", "who is your developer", "who is your creator"],
+      "responses": [
+        "I was built by a developer as a showcase project demonstrating full-stack chatbot design.",
+        "I'm a portfolio project built to show off Python, Flask, and NLP skills."
+      ]
+    },
+    {
+      "tag": "weather",
+      "patterns": ["what's the weather", "is it raining", "will it rain today", "how's the weather"],
+      "responses": [
+        "I don't have live weather access in this demo, but you could easily plug in a weather API here — that's a great extension to this project!"
+      ]
+    },
+    {
+      "tag": "small_talk",
+      "patterns": ["what's up", "nothing much", "just chilling", "i'm bored", "tell me something interesting"],
+      "responses": [
+        "Fun fact: the first chatbot, ELIZA, was created in 1966 at MIT!",
+        "Here's something interesting: modern chatbots often use vector embeddings to understand meaning, not just keywords."
+      ]
+    },
+    {
+      "tag": "compliment",
+      "patterns": ["you are great", "good job", "you are smart", "nice bot", "you're helpful", "well done"],
+      "responses": [
+        "Thank you! That means a lot.",
+        "Appreciate the kind words!"
+      ]
+    },
+    {
+      "tag": "fallback",
+      "patterns": [],
+      "responses": [
+        "I'm not quite sure I understand. Could you rephrase that?",
+        "Hmm, I don't have an answer for that yet. Try asking something else!",
+        "I didn't catch that — could you try a different phrasing?"
+      ]
+    }
+  ]
+}
